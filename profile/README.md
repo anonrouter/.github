@@ -20,7 +20,7 @@
   <a href="https://github.com/orgs/anonrouter/repositories"><img alt="GitHub repositories" src="https://img.shields.io/badge/GitHub-Repositories-303136?style=for-the-badge&amp;labelColor=111113&amp;logo=github&amp;logoColor=white"></a>
 </p>
 
-<img src="./assets/feature-cards.svg?v=4" alt="300+ models; no prompt logs; no training on your content; OpenAI-compatible API" width="100%">
+<img src="./assets/feature-cards.svg?v=5" alt="300+ models; one API; no prompt logs; confidential TEE and E2EE routes" width="100%">
 
 ## One endpoint. Familiar tools.
 
