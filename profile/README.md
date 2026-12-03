@@ -1,30 +1,36 @@
 <div align="center">
   <a href="https://anonrouter.ai">
-    <img src="https://anonrouter.ai/anonrouter-social.jpg" alt="AnonRouter" width="100%">
+    <img src="./assets/gh-banner-new.png" alt="AnonRouter" width="100%">
   </a>
 </div>
 
-<h1 align="center">The Private AI Router</h1>
+<h1 align="center">Private AI for apps and agents</h1>
 
 <p align="center">
-  Access 300+ AI models through one OpenAI-compatible API, with route-level privacy labels and controls that keep you in charge of where each request can go.
+  Access 400+ models through one OpenAI-compatible API. Connect your existing tools or build with the OpenAI SDK you already use.
 </p>
 
-<p align="center"><strong>No prompt logs. No training on your content.</strong></p>
+<p align="center"><strong>No prompt logs. Hardware-protected routing.</strong></p>
 
 <p align="center">
-  <a href="https://anonrouter.ai"><img alt="Website" src="https://img.shields.io/badge/Website-anonrouter.ai-303136?style=for-the-badge&amp;labelColor=111113"></a>
-  <a href="https://docs.anonrouter.ai"><img alt="Documentation" src="https://img.shields.io/badge/Documentation-Read_the_docs-303136?style=for-the-badge&amp;labelColor=111113"></a>
-  <a href="https://anonrouter.ai/models"><img alt="Model catalog" src="https://img.shields.io/badge/Model_catalog-300%2B_models-303136?style=for-the-badge&amp;labelColor=111113"></a>
-  <a href="https://discord.gg/3b4pum2Rg7"><img alt="Discord" src="https://img.shields.io/badge/Community-Discord-5865F2?style=for-the-badge&amp;labelColor=111113&amp;logo=discord&amp;logoColor=white"></a>
-  <a href="https://github.com/orgs/anonrouter/repositories"><img alt="GitHub repositories" src="https://img.shields.io/badge/GitHub-Repositories-303136?style=for-the-badge&amp;labelColor=111113&amp;logo=github&amp;logoColor=white"></a>
+  <a href="https://anonrouter.ai/home/api-keys">Get an API key</a> ·
+  <a href="https://anonrouter.ai/models">400+ models</a> ·
+  <a href="https://docs.anonrouter.ai/integrations">Connect your app</a> ·
+  <a href="https://docs.anonrouter.ai/quickstart">Quickstart</a> ·
+  <a href="https://discord.gg/3b4pum2Rg7">Discord</a>
 </p>
 
-<img src="./assets/feature-cards.svg?v=5" alt="300+ models; one API; no prompt logs; confidential TEE and E2EE routes" width="100%">
+<p align="center">
+  <img src="https://raw.githubusercontent.com/anonrouter/.github/main/profile/assets/feature-cards.svg?v=7" alt="400+ models; one API; no prompt logs; hardware-protected routing" width="100%">
+</p>
 
-## One endpoint. Familiar tools.
+Every inference request passes through our router on protected Intel TDX hardware. The host cannot inspect the protected memory handling your prompts. Our [prompt-handling and routing code is open source](https://github.com/anonrouter/confidential-content-plane).
 
-For a [compatibility-enabled inference key](https://docs.anonrouter.ai/compatibility), switching an OpenAI client starts with the base URL:
+Create an account without an email address, choose a model, and connect with an API key. AnonRouter never stores your prompts or responses. Model-provider privacy guarantees are labeled per route in the [catalog](https://anonrouter.ai/models).
+
+## Quickstart
+
+Install `openai` and set `ANONROUTER_API_KEY` to your AnonRouter inference key. OpenAI-compatible access is enabled by default on new dashboard keys.
 
 ```python
 import os
@@ -33,57 +39,42 @@ from openai import OpenAI
 client = OpenAI(
     api_key=os.environ["ANONROUTER_API_KEY"],
     base_url="https://api.anonrouter.ai/v1",
+    max_retries=0,
 )
 
 response = client.chat.completions.create(
-    model="/auto",
-    messages=[{"role": "user", "content": "Route this privately."}],
+    model="deepseek/deepseek-v4.1-flash-uncensored",
+    max_completion_tokens=256,
+    messages=[{"role": "user", "content": "Hello from AnonRouter"}],
 )
 
 print(response.choices[0].message.content)
 ```
 
-AnonRouter implements a deliberate OpenAI-compatible API surface rather than claiming every OpenAI endpoint. For the preferred production privacy split—where the content relay receives a short-lived ticket instead of your stable API key—start with the [ticketed quickstart](https://docs.anonrouter.ai/quickstart).
+Choose a model from the [catalog](https://anonrouter.ai/models). See the [quickstart](https://docs.anonrouter.ai/quickstart) for TypeScript, streaming, and next steps.
 
-## Why AnonRouter
+## Integrations
 
-- **Privacy-aware routing.** Every route is labeled **Anonymous**, **Private**, **TEE**, or **E2EE**, so you can choose a model and provider that match your requirements before sending a request.
-- **No durable payload storage.** AnonRouter's gateway does not write prompts, responses, system prompts, tool arguments, or provider payloads to disk; billing settles from usage metadata.
-- **No silent privacy downgrade.** `/auto` stays inside the privacy boundary you allow and fails closed when no eligible route is available.
-- **Private accounts.** Create an account without an email address and recover it with a recovery phrase.
-- **Broad model access.** Use one catalog and one API key across 300+ models, then pin providers or control order, exclusions, fallbacks, price, and minimum privacy.
-- **Familiar API surface.** Use OpenAI-compatible Chat Completions, embeddings, image generation, and speech endpoints where supported.
+[Hermes Agent](https://docs.anonrouter.ai/hermes-agent) · [OpenCode](https://docs.anonrouter.ai/opencode) · [Open WebUI](https://docs.anonrouter.ai/open-webui) · [LibreChat](https://docs.anonrouter.ai/librechat) · [SillyTavern](https://docs.anonrouter.ai/sillytavern) · [Jan Desktop](https://docs.anonrouter.ai/jan-desktop)
 
-Read the [privacy model](https://docs.anonrouter.ai/privacy), explore [routing controls](https://docs.anonrouter.ai/routing), or browse the live [model catalog](https://anonrouter.ai/models).
+[View all setup guides →](https://docs.anonrouter.ai/integrations)
 
-## Popular integrations
+You can also use [Chat](https://anonrouter.ai/chat) and [Studio](https://anonrouter.ai/studio) directly on AnonRouter.
 
-First-party setup guides are available for widely used OpenAI-compatible applications:
+## Open source
 
-<p>
-  <a href="https://docs.anonrouter.ai/opencode"><img alt="OpenCode setup guide" src="https://img.shields.io/badge/OpenCode-Setup_guide-303136?style=for-the-badge&amp;labelColor=111113"></a>
-  <a href="https://docs.anonrouter.ai/hermes-agent"><img alt="Hermes Agent setup guide" src="https://img.shields.io/badge/Hermes_Agent-Setup_guide-303136?style=for-the-badge&amp;labelColor=111113"></a>
-  <a href="https://docs.anonrouter.ai/open-webui"><img alt="Open WebUI setup guide" src="https://img.shields.io/badge/Open_WebUI-Setup_guide-303136?style=for-the-badge&amp;labelColor=111113"></a>
-  <a href="https://docs.anonrouter.ai/librechat"><img alt="LibreChat setup guide" src="https://img.shields.io/badge/LibreChat-Setup_guide-303136?style=for-the-badge&amp;labelColor=111113"></a>
-  <a href="https://docs.anonrouter.ai/sillytavern"><img alt="SillyTavern setup guide" src="https://img.shields.io/badge/SillyTavern-Setup_guide-303136?style=for-the-badge&amp;labelColor=111113"></a>
-  <a href="https://docs.anonrouter.ai/jan-desktop"><img alt="Jan Desktop setup guide" src="https://img.shields.io/badge/Jan_Desktop-Setup_guide-303136?style=for-the-badge&amp;labelColor=111113"></a>
-</p>
+| Project | What it does |
+| --- | --- |
+| [Hermes plugin](https://github.com/anonrouter/hermes-anonrouter-plugin) | Connect Hermes Agent to AnonRouter and discover agent-capable models. |
+| [AnonRouter SDKs](https://github.com/anonrouter/anonrouter-sdk) | Clients and tools for confidential inference, route verification, and encrypted requests. |
+| [Confidential content plane](https://github.com/anonrouter/confidential-content-plane) | The code that handles prompts and routes requests inside the protected hardware. |
 
-[View every integration guide →](https://docs.anonrouter.ai/integrations)
+## Advanced privacy
 
-## Open source at AnonRouter
+API-key access works with ordinary OpenAI-compatible clients. For applications with additional requirements, AnonRouter also offers [private tickets](https://docs.anonrouter.ai/private-ticket-flow), [hardware verification and encrypted inference](https://docs.anonrouter.ai/tee-verification), and [provider routing controls](https://docs.anonrouter.ai/provider-routing).
 
-Public SDKs, examples, and integration projects will be highlighted here as they ship. Follow the organization or [browse all repositories](https://github.com/orgs/anonrouter/repositories) for the latest releases.
-
-<!-- Replace the note above with a compact repository table as public projects launch. -->
+[Read how privacy works →](https://docs.anonrouter.ai/privacy)
 
 ---
 
-<p align="center">
-  <a href="mailto:contact@anonrouter.ai">contact@anonrouter.ai</a>
-  · <a href="https://anonrouter.ai/privacy">Privacy</a>
-  · <a href="https://anonrouter.ai/security">Security</a>
-  · <a href="https://x.com/Anonrouterai">X</a>
-</p>
-
-<p align="center"><sub>Private AI infrastructure that forgets by design.</sub></p>
+[Website](https://anonrouter.ai) · [Documentation](https://docs.anonrouter.ai) · [Discord](https://discord.gg/3b4pum2Rg7) · [X](https://x.com/Anonrouterai) · [Contact](mailto:contact@anonrouter.ai)
